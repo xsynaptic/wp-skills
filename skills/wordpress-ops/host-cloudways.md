@@ -36,7 +36,7 @@ The operator performs these; write each as a step for them: PHP version (server-
 | nginx error log | refusals, and the only place the Host header appears |
 | slow log | slow scripts and FPM pool changes |
 
-- A `200` of 11.9 to 12.6 KB (or 0 bytes) that nginx answered alone, with `http_access_checker: splash` in the error log, is the bot-protection challenge, not site content; most scanner "200"s are this.
+- A `200` of 11.9 to 12.6 KB (or 0 bytes) that nginx answered alone, with `http_access_checker: splash` in the error log, is the bot-protection challenge, not site content; most scanner "200"s are this. A `200` of 129 B in `static_*.access.log` is another fixed reply, sent for real post URLs and made-up paths alike, so a secret path at that size is no leak once the file is absent on disk.
 - Most direct requests for `.php` under `wp-content/` never reach PHP, but some do (`index.php` files, a plugin's own endpoint), and `%2e`-encoded paths have slipped past nginx's rules. What PHP actually ran comes from `php-app.access.log`.
 - Some rotated files are unreadable to the master user (rsync exit 23); the panel's malware-scan history keeps about a month.
 

@@ -37,7 +37,7 @@ Each counted by status, zero included:
 | --- | --- |
 | `POST /wp-login.php` | `302` success, `200` the form back (a failure), `403` blocked, `503` rate-limited; distinct addresses and the peak day; every `302` attributed to a known person |
 | XML-RPC | requests, and whether FPM ever ran `xmlrpc.php`; a count near zero means something upstream refuses it, so the attempt volume is unknown |
-| REST batch probes | small-body POSTs answered `207`, at `/wp-json/batch/v1` and at the query-string form `/?rest_route=/batch/v1`, percent-encoded slashes included; the editor's own batch saves come from logged-in sessions |
+| REST batch probes | small-body POSTs answered `207`, at `/wp-json/batch/v1` and at the query-string form `/?rest_route=/batch/v1`, percent-encoded slashes included; the editor's own batch saves come from logged-in sessions. Every well-formed batch gets a `207`, logged in or not, so the size holds the verdict: send one batch naming a nonexistent route (`{"requests":[{"method":"POST","path":"/nonexistent/v1/probe"}]}`) and subtract its body from its logged size for what the log adds (some formats count headers); a hit at that overhead plus 16 B returned `{"responses":[]}`, an empty batch testing that the endpoint exists |
 | PHP outside normal routes | FPM's list of scripts it ran, against core, the installed plugins and the theme: anything else ran code |
 | secret and backup probes | `.env`, `.git`, copies of `wp-config.php`, archives, backup folders: any `200` other than the challenge |
 | oversized bodies | body-size probes against `/` |

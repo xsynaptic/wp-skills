@@ -74,3 +74,6 @@ The work handles `wp-config.php` constants, salts, password hashes and the third
 | newer OpenSSH `scp` (SFTP mode) doesn't expand braces in remote paths | a multi-file `scp` or `rm` over `{a,b}` copies or deletes nothing, silently | spell every name out, or use rsync |
 | curl globs `[]` and `{}` in URLs | wordpress.org API queries with `fields[…]` fail | `curl -g` |
 | byte tools over dumps | `Illegal byte sequence`; `grep` prints `Binary file matches` | `LC_ALL=C` in front of grep, awk and cut, and `grep -a` |
+| zsh doesn't split a command held in a variable | `D="docker exec … mariadb -e"; $D "…"` prints `command not found: docker exec …` | a shell function, or SQL in a file on stdin; `rsync -e "$E"` is fine, since rsync splits it itself |
+| zsh ties `path` to `PATH` | `for path in …; do curl …` prints `command not found: curl` | any other loop variable name (`target`) |
+| awk processes escapes in `-v` values | `awk -v pattern='\.env\|\.tar'` arrives as `.env\|.tar` and matches feed URLs containing "started" | inline `/regex/` literals, or `[.]` for a dot in a `-v` pattern |
