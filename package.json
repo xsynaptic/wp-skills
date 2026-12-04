@@ -2,7 +2,7 @@
   "name": "wp-skills",
   "private": true,
   "type": "module",
-  "description": "Claude Code skills for working on live WordPress installs",
+  "description": "Claude Code skill for inherited WordPress sites: audits, log reading, compromise cleanup, upgrades, hardening, and taking over abandoned plugins",
   "license": "MIT",
   "scripts": {
     "check": "lefthook run check",
